@@ -172,7 +172,7 @@ def extract_nickname_from_proto(data: bytes):
     return candidates[0][1] if candidates else None
 
 
-def fetch_player_profile(uid: str, region: str = "IND"):
+def fetch_player_profile(uid: str, region: str = "BD"):
     jwt_token, err = get_game_jwt()
     if not jwt_token:
         return None, err
@@ -190,7 +190,7 @@ def fetch_player_profile(uid: str, region: str = "IND"):
         "Authorization": f"Bearer {jwt_token}",
         "X-Unity-Version": "2018.4.11f1",
         "X-GA": "v1 1",
-        "ReleaseVersion": "OB48",
+        "ReleaseVersion": "OB56",
         "Content-Type": "application/octet-stream",
     }
 
@@ -236,7 +236,7 @@ def home():
 def player_info():
     try:
         uid = request.args.get("uid", "").strip()
-        region = request.args.get("region", "IND").strip().upper()
+        region = request.args.get("region", "BD").strip().upper()
 
         if not uid or not uid.isdigit():
             return jsonify({"success": False, "error": "Valid numeric UID required"}), 400
